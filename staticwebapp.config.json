@@ -1,50 +1,32 @@
 {
   "routes": [
     {
-      "route": "/word-blitz",
-      "rewrite": "/word-blitz/index.html"
+      "route": "/",
+      "rewrite": "/index.html"
     },
     {
-      "route": "/word-blitz/*",
-      "rewrite": "/word-blitz/index.html"
-    },
-    {
-      "route": "/snake",
-      "rewrite": "/snake/index.html"
-    },
-    {
-      "route": "/snake/*",
-      "rewrite": "/snake/index.html"
-    },
-    {
-      "route": "/memory",
-      "rewrite": "/memory/index.html"
-    },
-    {
-      "route": "/memory/*",
-      "rewrite": "/memory/index.html"
-    },
-    {
-      "route": "/snake-duel",
-      "rewrite": "/snake-duel/index.html"
+      "route": "/ads.txt",
+      "headers": {
+        "Content-Type": "text/plain"
+      }
     }
   ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/*.{html,css,js,xml,txt,ico,png,svg}"
+    ]
+  },
   "responseOverrides": {
     "404": {
-      "rewrite": "/index.html",
-      "statusCode": 200
+      "rewrite": "/index.html"
     }
   },
   "globalHeaders": {
-    "Cache-Control": "no-cache, no-store, must-revalidate",
     "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "SAMEORIGIN",
+    "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-  },
-  "mimeTypes": {
-    ".json": "application/json",
-    ".webmanifest": "application/manifest+json",
-    ".svg": "image/svg+xml"
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://www.googletagmanager.com; frame-ancestors 'none'; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; img-src 'self' data: https://pagead2.googlesyndication.com https://www.google.com https://www.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+    "Cache-Control": "no-cache, must-revalidate"
   }
 }
